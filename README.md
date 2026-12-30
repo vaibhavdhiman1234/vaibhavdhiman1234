@@ -1,80 +1,81 @@
-<img src="./signal.svg" width="100%" alt="Vaibhav Dhiman · Agentic AI and Machine Learning · Open to internships">
+<img src="./observatory.svg" width="100%" alt="Vaibhav Dhiman • Agentic AI / Machine Learning • Open to internships">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/vaibhav-dhiman-308b56282/"><b>LinkedIn ↗</b></a> &nbsp; · &nbsp;
-  <a href="https://github.com/vaibhavdhiman1234?tab=repositories"><b>Repositories ↗</b></a> &nbsp; · &nbsp;
-  <a href="#toolkit"><b>Toolkit ↓</b></a>
+<a href="#projects"><b>Projects</b></a>　·　<a href="#toolkit"><b>Toolkit</b></a>　·　<a href="https://github.com/vaibhavdhiman1234?tab=repositories"><b>Repositories ↗</b></a>　·　<a href="https://www.linkedin.com/in/vaibhav-dhiman-308b56282/"><b>LinkedIn ↗</b></a>
 </p>
 
-I'm **Vaibhav**, a Computer Engineering student at **Thapar Institute of Engineering & Technology** (2028). I build Python APIs and study how AI systems behave when the data they rely on changes.
+## `whoami`
 
-I'm looking for **2027 software engineering and applied AI internships**. Right now, I'm exploring retrieval-augmented generation and solving data structures and algorithms problems in C++.
+I'm **Vaibhav Dhiman**, a Computer Engineering student at **Thapar Institute of Engineering & Technology** (Class of 2028).
 
-## Selected projects
+> What happens when an AI agent makes the right decision, but the world changes before it acts?
 
-<p align="center">
-  <a href="#tooltruth"><img src="./hold-link.svg" width="32%" alt="Jump to ToolTruth"></a>
-  <a href="#driftwatch"><img src="./drift-link.svg" width="32%" alt="Jump to DriftWatch"></a>
-  <a href="#emergency-response-system"><img src="./report-link.svg" width="32%" alt="Jump to Emergency Response System"></a>
-</p>
+That question led me to build **ToolTruth**. I also work on detecting changes in the data that machine learning models rely on.
+
+## `projects`
+
+<img src="./branches.svg" width="100%" alt="ToolTruth checks an agent’s action. DriftWatch monitors input changes. Emergency Response checks access to reports.">
 
 ### ToolTruth
 
-I built a FastAPI gateway that checks whether an AI agent's action is still valid before it runs. I tested it on **75 tasks** across bookings, inventory and software deployments.
+I built a gateway that checks the current state of a system before an AI agent can change it. I tested it on **75 tasks** across inventory, bookings and software deployments.
 
-**You’re the gateway.** A seat hold expires at 10:05. At 10:06, the agent tries to confirm the booking using an earlier availability check. Pick a response.
+`Python` `FastAPI` `Pydantic` `SQLAlchemy`
+
+**Try a test case.** An agent saw a free seat at 10:04. The hold ended at 10:05. At 10:06, the agent asks to confirm it. What should the gateway do?
 
 <details>
-<summary><b>A · Confirm the booking</b></summary>
+<summary><b>A &nbsp; Run the confirmation</b></summary>
 
-The earlier check only tells us the seat *was* available. Another customer could have reserved it since then. Confirming now risks a double booking.
+The seat was available two minutes ago. The hold has since expired, so a different customer could have booked it. The earlier check can't authorize this action.
 
 </details>
 
 <details>
-<summary><b>B · Block the request and check again</b></summary>
+<summary><b>B &nbsp; Block the confirmation and inspect the trace</b></summary>
 
-That's the rule I implemented. The hold has expired, so the agent needs a fresh reservation before it can confirm.
+ToolTruth blocks the request. The agent needs a new hold before it can confirm the booking.
 
-<img src="./hold.svg" width="100%" alt="The hold expires at 10:05. An attempted confirmation at 10:06 is blocked.">
+<img src="./decision.svg" width="100%" alt="The agent asks ToolTruth to confirm. ToolTruth reads the hold, sees it expired at 10:05, blocks the request at 10:06 and logs the decision.">
 
-I logged each decision with its timestamp and state version so a developer can retrace what happened. I also simulated duplicate requests and updates arriving out of order.
+I recorded the rule outcome, timestamp and state version for each decision. I also simulated duplicate calls and updates that arrived out of order.
 
 </details>
 
 ### DriftWatch
 
-I built a Python pipeline to monitor changes in the Electricity dataset. I used ADWIN to track changes over time and Kolmogorov–Smirnov tests to compare feature distributions.
+I built a pipeline to track data drift and model performance on the Electricity dataset. I used ADWIN to monitor changes over time and Kolmogorov–Smirnov tests to compare feature distributions.
+
+`Python` `pandas` `scikit-learn` `ADWIN`
 
 <details>
-<summary><b>The inputs shifted. Should I retrain the model?</b></summary>
+<summary><b>Would I retrain a model after a drift alert?</b></summary>
 
-<img src="./drift.svg" width="100%" alt="Illustration of a feature distribution shifting between two windows.">
-
-I’d first compare predictions against actual outcomes in both windows. A shift in inputs can leave accuracy unchanged. If performance has dropped, I’d check for data quality issues and test a replacement on recent examples before switching models.
+First I’d compare the model's predictions with actual outcomes before and after the alert. If performance stayed steady, I’d keep monitoring. If it dropped, I’d check for data quality problems before testing a replacement on recent examples.
 
 </details>
 
 ### Emergency Response System
 
-I co-developed a platform for reporting and tracking emergencies. My work focused on validating incoming reports and controlling access to incident records.
+I co-developed a platform for reporting and tracking emergencies. My part was validating incoming reports and checking who could access incident records.
+
+`FastAPI` `PostgreSQL` `Redis` `JWT`
 
 <details>
-<summary><b>Can someone submit a report without seeing every incident?</b></summary>
+<summary><b>Why separate the right to report from the right to read?</b></summary>
 
-Yes. Submitting a report and reading incident records are separate permissions. The API can accept a valid report while restricting who can view the details.
-
-<img src="./report.svg" width="100%" alt="Check report fields, verify the user's role and limit record visibility.">
+Someone who files a report needs a way to submit it. Giving them access to every incident would expose other people's reports. Checking the two actions separately lets the API enforce that distinction.
 
 </details>
 
-## Toolkit
+## `toolkit`
 
-| Area | What I use |
-| --- | --- |
-| Languages | Python · C++ · SQL · Java |
-| APIs and storage | FastAPI · Pydantic · SQLAlchemy · PostgreSQL · Redis · SQLite |
-| Machine learning | scikit-learn · pandas · NumPy · Jupyter |
-| Development | Git · GitHub · AWS fundamentals |
+<img src="./stack.svg" width="100%" alt="Languages — Python, C++, SQL, Java. Machine learning — scikit-learn, pandas, NumPy, Jupyter. APIs — FastAPI, Pydantic, SQLAlchemy. Storage — PostgreSQL, Redis, SQLite, MySQL.">
 
-**Working on AI agents or backend systems?** [Let's connect on LinkedIn ↗](https://www.linkedin.com/in/vaibhav-dhiman-308b56282/) · [Back to projects ↑](#selected-projects)
+## `now`
+
+- Exploring how retrieval-augmented generation helps AI agents use evidence from documents.
+- Practising data structures and algorithms in C++.
+- Looking for **2027 internships** in software engineering and applied AI.
+
+**Working on AI agents or ML monitoring?** [Let's connect on LinkedIn ↗](https://www.linkedin.com/in/vaibhav-dhiman-308b56282/) · [Back to top ↑](#whoami)
