@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="232" viewBox="0 0 1050 232" role="img">
+<title>A seat held until 10:05 cannot be confirmed at 10:06.</title>
+<style>
+text{fill:#edf3ff;font: 600 25px Arial,sans-serif}.cap{font:19px Consolas,monospace;fill:#adbed7;letter-spacing:1px}.on{fill:#6bf3cd}
+@media (prefers-reduced-motion:no-preference){
+.run{animation:move 2s linear infinite}@keyframes move{to{stroke-dashoffset:-48}}
+.scan{animation:sweep 6s ease-in-out infinite} @keyframes sweep{0%,100%{transform:translateX(0px)}50%{transform:translateX(516px)}}
+}
+</style>
+<rect width="1050" height="232" rx="19" fill="#0a1326"/>
+<rect x="30" y="51" width="296" height="130" rx="15" fill="#111f36" stroke="#354866" stroke-width="1.6"/><text class="cap" x="52" y="100">01 / HOLD</text><text x="52" y="144" class="">Valid until 10:05</text><path d="M326 116h50" class="run" stroke="#6bf3cd" stroke-width="3" stroke-dasharray="6 6"/><rect x="376" y="51" width="296" height="130" rx="15" fill="#111f36" stroke="#354866" stroke-width="1.6"/><text class="cap" x="398" y="100">02 / REQUEST</text><text x="398" y="144" class="">Confirm at 10:06</text><path d="M672 116h50" class="run" stroke="#6bf3cd" stroke-width="3" stroke-dasharray="6 6"/><rect x="722" y="51" width="296" height="130" rx="15" fill="#111f36" stroke="#6bf3cd" stroke-width="1.6"/><text class="cap" x="744" y="100">03 / DECISION</text><text x="744" y="144" class="on">Block confirmation</text></svg>
